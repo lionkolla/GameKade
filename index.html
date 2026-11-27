@@ -339,6 +339,15 @@ $('navMusic').onclick = () => {
   const on = MUSIC.toggle();
   $('navMusic').textContent = 'Music: ' + (on ? 'on' : 'off');
 };
+// start the music on the visitor's first click or key press (browsers block autoplay)
+const firstGesture = (e) => {
+  if (e.target && e.target.id === 'navMusic') return; // the button handles its own click
+  if (!MUSIC.on) { MUSIC.toggle(); $('navMusic').textContent = 'Music: on'; }
+  removeEventListener('pointerdown', firstGesture);
+  removeEventListener('keydown', firstGesture);
+};
+addEventListener('pointerdown', firstGesture);
+addEventListener('keydown', firstGesture);
 
 /* ----- HUD ----- */
 function hud() {
